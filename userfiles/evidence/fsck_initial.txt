@@ -1,0 +1,49 @@
+FSCK started by root (auth:SIMPLE) from /172.19.0.9 for path /sg_mobility at Sun Nov 08 08:04:07 GMT 2026
+
+/sg_mobility <dir>
+/sg_mobility/benchmark <dir>
+/sg_mobility/benchmark/orders_10k.csv 823024 bytes, replicated: replication=2, 1 block(s):  OK
+0. BP-2134699909-172.19.0.2-1793071111878:blk_1073741940_1116 len=823024 Live_repl=2  [DatanodeInfoWithStorage[172.19.0.7:9866,DS-a27a3643-9a86-4b9d-a5ed-a1691eac1419,DISK], DatanodeInfoWithStorage[172.19.0.8:9866,DS-e6dcac78-5dea-4af0-a059-ff5caea0d269,DISK]]
+
+/sg_mobility/words.txt 4964 bytes, replicated: replication=2, 1 block(s):  OK
+0. BP-2134699909-172.19.0.2-1793071111878:blk_1073741939_1115 len=4964 Live_repl=2  [DatanodeInfoWithStorage[172.19.0.7:9866,DS-a27a3643-9a86-4b9d-a5ed-a1691eac1419,DISK], DatanodeInfoWithStorage[172.19.0.8:9866,DS-e6dcac78-5dea-4af0-a059-ff5caea0d269,DISK]]
+
+
+Status: HEALTHY
+ Number of data-nodes:	3
+ Number of racks:		1
+ Total dirs:			2
+ Total symlinks:		0
+
+Replicated Blocks:
+ Total size:	827988 B
+ Total files:	2
+ Total blocks (validated):	2 (avg. block size 413994 B)
+ Minimally replicated blocks:	2 (100.0 %)
+ Over-replicated blocks:	0 (0.0 %)
+ Under-replicated blocks:	0 (0.0 %)
+ Mis-replicated blocks:		0 (0.0 %)
+ Default replication factor:	2
+ Average block replication:	2.0
+ Missing blocks:		0
+ Corrupt blocks:		0
+ Missing replicas:		0 (0.0 %)
+ Blocks queued for replication:	0
+
+Erasure Coded Block Groups:
+ Total size:	0 B
+ Total files:	0
+ Total block groups (validated):	0
+ Minimally erasure-coded block groups:	0
+ Over-erasure-coded block groups:	0
+ Under-erasure-coded block groups:	0
+ Unsatisfactory placement block groups:	0
+ Average block group size:	0.0
+ Missing block groups:		0
+ Corrupt block groups:		0
+ Missing internal blocks:	0
+ Blocks queued for replication:	0
+FSCK ended at Sun Nov 08 08:04:07 GMT 2026 in 2 milliseconds
+
+
+The filesystem under path '/sg_mobility' is HEALTHY

@@ -1,0 +1,6 @@
+"Bank Transfer"	19815
+"Credit Card"	599861
+"Debit Card"	200066
+"On Arrival"	80345
+"PayPal"	99913
+"payment_method"	1

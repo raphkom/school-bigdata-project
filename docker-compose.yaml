@@ -1,0 +1,224 @@
+services:
+  namenode:
+    image: liuzheng1990/hadoop-spark-sp:latest
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+    volumes:
+      - ./namenode_data:/opt/hadoop/data/name
+      - ./configs/hdfs-configs/core-site.xml:/opt/hadoop/etc/hadoop/core-site.xml:ro
+      - ./configs/hdfs-configs/hdfs-site.xml:/opt/hadoop/etc/hadoop/hdfs-site.xml:ro
+      - ./configs/hdfs-configs/log4j.properties:/opt/hadoop/etc/hadoop/log4j.properties:ro
+    ports:
+      - 9870:9870
+    user: root
+    environment:
+      - HADOOP_HOME=/opt/hadoop
+      - HADOOP_CONF_DIR=/opt/hadoop/etc/hadoop
+      - HADOOP_LOG_DIR=/opt/hadoop/logs
+      - HDFS_NAMENODE_USER=root
+      - JAVA_TOOL_OPTIONS=-Xmx768m -Xms256m
+    command: >
+      /bin/sh -c 'if [ ! -d "/opt/hadoop/data/name/current" ]; then
+                      echo "Formatting /opt/hadoop/data/name ..."
+                      hdfs namenode -format -force -nonInteractive
+                  fi
+                  echo "Launching up namenode service..."
+                  exec hdfs namenode'
+    restart: unless-stopped
+    healthcheck:
+      # checks if the container is running by running a command, if command fails returns 1 (unhealthy)
+      test: ["CMD-SHELL", "hdfs dfsadmin -report > /dev/null 2>&1 || exit 1"]
+      interval: 15s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+
+  datanode1:
+    image: liuzheng1990/hadoop-spark-sp:latest
+    deploy:
+      resources:
+        limits:
+          memory: 768M
+    user: root
+    volumes:
+      - ./datanode1_data:/opt/hadoop/data/data
+      - ./configs/hdfs-configs/core-site.xml:/opt/hadoop/etc/hadoop/core-site.xml:ro
+      - ./configs/hdfs-configs/hdfs-site.xml:/opt/hadoop/etc/hadoop/hdfs-site.xml:ro
+      - ./configs/hdfs-configs/log4j.properties:/opt/hadoop/etc/hadoop/log4j.properties:ro
+    environment:
+      - HADOOP_HOME=/opt/hadoop
+      - HADOOP_CONF_DIR=/opt/hadoop/etc/hadoop
+      - HADOOP_LOG_DIR=/opt/hadoop/logs
+      - HDFS_DATANODE_USER=root
+      - JAVA_TOOL_OPTIONS=-Xmx512m -Xms128m
+    command: /bin/sh -c "exec hdfs datanode"
+    restart: unless-stopped
+    depends_on:
+      namenode:
+        condition: service_healthy
+
+  datanode2:
+    image: liuzheng1990/hadoop-spark-sp:latest
+    deploy:
+      resources:
+        limits:
+          memory: 768M
+    user: root
+    volumes:
+      - ./datanode2_data:/opt/hadoop/data/data
+      - ./configs/hdfs-configs/core-site.xml:/opt/hadoop/etc/hadoop/core-site.xml:ro
+      - ./configs/hdfs-configs/hdfs-site.xml:/opt/hadoop/etc/hadoop/hdfs-site.xml:ro
+      - ./configs/hdfs-configs/log4j.properties:/opt/hadoop/etc/hadoop/log4j.properties:ro
+    environment:
+      - HADOOP_HOME=/opt/hadoop
+      - HADOOP_CONF_DIR=/opt/hadoop/etc/hadoop
+      - HADOOP_LOG_DIR=/opt/hadoop/logs
+      - HDFS_DATANODE_USER=root
+      - JAVA_TOOL_OPTIONS=-Xmx512m -Xms128m
+    command: /bin/sh -c "exec hdfs datanode"
+    restart: unless-stopped
+    depends_on:
+      namenode:
+        condition: service_healthy
+
+  datanode3:
+    image: liuzheng1990/hadoop-spark-sp:latest
+    deploy:
+      resources:
+        limits:
+          memory: 768M
+    user: root
+    volumes:
+      - ./datanode3_data:/opt/hadoop/data/data
+      - ./configs/hdfs-configs/core-site.xml:/opt/hadoop/etc/hadoop/core-site.xml:ro
+      - ./configs/hdfs-configs/hdfs-site.xml:/opt/hadoop/etc/hadoop/hdfs-site.xml:ro
+      - ./configs/hdfs-configs/log4j.properties:/opt/hadoop/etc/hadoop/log4j.properties:ro
+    environment:
+      - HADOOP_HOME=/opt/hadoop
+      - HADOOP_CONF_DIR=/opt/hadoop/etc/hadoop
+      - HADOOP_LOG_DIR=/opt/hadoop/logs
+      - HDFS_DATANODE_USER=root
+      - JAVA_TOOL_OPTIONS=-Xmx512m -Xms128m
+    command: /bin/sh -c "exec hdfs datanode"
+    restart: unless-stopped
+    depends_on:
+      namenode:
+        condition: service_healthy
+
+  resourcemanager:
+    image: liuzheng1990/hadoop-spark-sp:latest
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+    user: root
+    volumes:
+      - ./configs/hdfs-configs/core-site.xml:/opt/hadoop/etc/hadoop/core-site.xml:ro
+      - ./configs/hdfs-configs/hdfs-site.xml:/opt/hadoop/etc/hadoop/hdfs-site.xml:ro
+      - ./configs/hdfs-configs/log4j.properties:/opt/hadoop/etc/hadoop/log4j.properties:ro
+      - ./configs/yarn-configs/yarn-site.xml:/opt/hadoop/etc/hadoop/yarn-site.xml:ro
+      - ./configs/yarn-configs/mapred-site.xml:/opt/hadoop/etc/hadoop/mapred-site.xml:ro
+    environment:
+      - HADOOP_HOME=/opt/hadoop
+      - HADOOP_CONF_DIR=/opt/hadoop/etc/hadoop
+      - HADOOP_LOG_DIR=/opt/hadoop/logs
+      - HDFS_NAMENODE_USER=root
+      - JAVA_TOOL_OPTIONS=-Xmx768m -Xms256m
+    ports:
+      - 8088:8088
+    command: /bin/sh -c "exec yarn resourcemanager"
+    restart: unless-stopped
+    healthcheck:
+      # checks if the container is running by running a command, if command fails returns 1 (unhealthy)
+      test: ["CMD-SHELL", "yarn application -list > /dev/null 2>&1 || exit 1"]
+      interval: 15s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+
+  nodemanager1:
+    image: liuzheng1990/hadoop-spark-sp:latest
+    deploy:
+      resources:
+        limits:
+          memory: 1.5G
+    user: root
+    volumes:
+      - ./configs/hdfs-configs/core-site.xml:/opt/hadoop/etc/hadoop/core-site.xml:ro
+      - ./configs/hdfs-configs/hdfs-site.xml:/opt/hadoop/etc/hadoop/hdfs-site.xml:ro
+      - ./configs/hdfs-configs/log4j.properties:/opt/hadoop/etc/hadoop/log4j.properties:ro
+      - ./configs/yarn-configs/yarn-site.xml:/opt/hadoop/etc/hadoop/yarn-site.xml:ro
+      - ./configs/yarn-configs/mapred-site.xml:/opt/hadoop/etc/hadoop/mapred-site.xml:ro
+    environment:
+      - HADOOP_HOME=/opt/hadoop
+      - HADOOP_CONF_DIR=/opt/hadoop/etc/hadoop
+      - HADOOP_LOG_DIR=/opt/hadoop/logs
+      - HDFS_NAMENODE_USER=root
+      - JAVA_TOOL_OPTIONS=-Xmx1G -Xms256m
+    command: /bin/sh -c "exec yarn nodemanager"
+    restart: unless-stopped
+    depends_on:
+      resourcemanager:
+        condition: service_healthy
+
+  nodemanager2:
+    image: liuzheng1990/hadoop-spark-sp:latest
+    deploy:
+      resources:
+        limits:
+          memory: 1.5G
+    user: root
+    volumes:
+      - ./configs/hdfs-configs/core-site.xml:/opt/hadoop/etc/hadoop/core-site.xml:ro
+      - ./configs/hdfs-configs/hdfs-site.xml:/opt/hadoop/etc/hadoop/hdfs-site.xml:ro
+      - ./configs/hdfs-configs/log4j.properties:/opt/hadoop/etc/hadoop/log4j.properties:ro
+      - ./configs/yarn-configs/yarn-site.xml:/opt/hadoop/etc/hadoop/yarn-site.xml:ro
+      - ./configs/yarn-configs/mapred-site.xml:/opt/hadoop/etc/hadoop/mapred-site.xml:ro
+    environment:
+      - HADOOP_HOME=/opt/hadoop
+      - HADOOP_CONF_DIR=/opt/hadoop/etc/hadoop
+      - HADOOP_LOG_DIR=/opt/hadoop/logs
+      - HDFS_NAMENODE_USER=root
+      - JAVA_TOOL_OPTIONS=-Xmx1G -Xms256m
+    command: /bin/sh -c "exec yarn nodemanager"
+    restart: unless-stopped
+    depends_on:
+      resourcemanager:
+        condition: service_healthy
+
+  client:
+    image: liuzheng1990/hadoop-spark-sp:latest
+    deploy:
+      resources:
+        limits:
+          memory: 2G
+    user: root
+    volumes:
+      - ./configs/hdfs-configs/core-site.xml:/opt/hadoop/etc/hadoop/core-site.xml:ro
+      - ./configs/hdfs-configs/hdfs-site.xml:/opt/hadoop/etc/hadoop/hdfs-site.xml:ro
+      - ./configs/hdfs-configs/log4j.properties:/opt/hadoop/etc/hadoop/log4j.properties:ro
+      - ./configs/yarn-configs/yarn-site.xml:/opt/hadoop/etc/hadoop/yarn-site.xml:ro
+      - ./configs/yarn-configs/mapred-site.xml:/opt/hadoop/etc/hadoop/mapred-site.xml:ro
+      - ./userfiles:/home/user/
+      - ./NOTEBOOKS:/home/user/notebooks
+      - ./EVIDENCE:/home/user/evidence
+      - ./CA1_Datasets:/home/user/datasets
+    environment:
+      - HADOOP_HOME=/opt/hadoop
+      - HADOOP_CONF_DIR=/opt/hadoop/etc/hadoop
+      - HADOOP_LOG_DIR=/opt/hadoop/logs
+      - HDFS_NAMENODE_USER=root
+      - JAVA_TOOL_OPTIONS=-Xmx384m -Xms128m
+      - MRJOB_CONF=/home/user/mrjob.conf
+    working_dir: /home/user
+    tty: true
+    stdin_open: true
+    command: bash
+    restart: unless-stopped
+    depends_on:
+      namenode:
+        condition: service_healthy
+      resourcemanager:
+        condition: service_healthy

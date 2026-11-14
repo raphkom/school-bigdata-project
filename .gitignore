@@ -1,0 +1,11 @@
+namenode_data/
+datanode*_data/
+
+userfiles/data/*
+userfiles/datasets/*
+
+CA1_Dataset_Instructions/.env
+CA1_Dataset_Instructions/CA1_Dataset_Instructions.docx
+AY2627S2_BigData_CA1.pdf
+NOTEBOOKS/data_provenance.md
+CA1_Datasets
