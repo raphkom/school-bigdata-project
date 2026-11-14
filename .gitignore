@@ -3,6 +3,8 @@ datanode*_data/
 
 userfiles/data/*
 userfiles/datasets/*
+userfiles/mr_output/*
+userfiles/mr_executions.txt
 
 CA1_Dataset_Instructions/.env
 CA1_Dataset_Instructions/CA1_Dataset_Instructions.docx
