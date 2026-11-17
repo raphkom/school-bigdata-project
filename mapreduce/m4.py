@@ -35,7 +35,7 @@ class M4RainfallImpact(MRJob):
         
         if rain == 0:
             bucket = 'dry'
-        elif rain < 5:
+        elif rain < 2.5:
             bucket = 'light'
         else:
             bucket = 'heavy'

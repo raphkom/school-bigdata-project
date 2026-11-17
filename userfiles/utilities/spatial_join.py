@@ -28,13 +28,17 @@ for _, stop in bus_stops.iterrows():
 
 pd.DataFrame(mapping).to_csv('../datasets/canonical/bus_stop_station_map.csv', index=False)
 
-# FIX: Aggregate to MONTHLY averages by hour (not daily)
 rainfall['timestamp'] = pd.to_datetime(rainfall['timestamp'])
+rainfall['date'] = rainfall['timestamp'].dt.date
 rainfall['hour'] = rainfall['timestamp'].dt.hour
 rainfall['year_month'] = rainfall['timestamp'].dt.strftime('%Y-%m')
 
-# Average rainfall per station per month per hour
-monthly_rain = rainfall.groupby(['station_id', 'year_month', 'hour'])['rainfall_mm'].mean().reset_index()
+# Step 1: Sum high-frequency interval readings to get total rainfall per station per day per hour
+hourly_totals = rainfall.groupby(['station_id', 'year_month', 'date', 'hour'])['rainfall_mm'].sum().reset_index()
+
+# Step 2: Average those hourly totals across all days in the month for each hour
+monthly_rain = hourly_totals.groupby(['station_id', 'year_month', 'hour'])['rainfall_mm'].mean().reset_index()
+
 monthly_rain.to_csv('../datasets/canonical/monthly_rainfall_by_station.csv', index=False)
 
 print(f"Created bus_stop_station_map.csv with {len(mapping)} stops")
