@@ -28,7 +28,7 @@ class M1BusCorridors(MRJob):
     def mapper_agg(self, _, line):
         cols = line.split(',')
         if cols[0] == 'year_month': return # Skip header
-        year_month, day_type, hour, orig, dest, trips = cols[0], cols[1], int(cols[2]), cols[3], cols[4], int(cols[5])
+        year_month, day_type, hour, orig, dest, trips = cols[0], cols[1], int(cols[2]), cols[4], cols[5], int(cols[6])
         orig_desc = self.stops.get(orig, f"Unmatched:{orig}")
         dest_desc = self.stops.get(dest, f"Unmatched:{dest}")
         # Key includes stop IDs to break ranking ties as per brief
