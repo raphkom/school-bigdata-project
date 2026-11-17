@@ -3,7 +3,6 @@ datanode*_data/
 
 userfiles/data/*
 userfiles/datasets/*
-userfiles/mr_output/*
 userfiles/mr_executions.txt
 
 CA1_Dataset_Instructions/.env
@@ -11,3 +10,5 @@ CA1_Dataset_Instructions/CA1_Dataset_Instructions.docx
 AY2627S2_BigData_CA1.pdf
 NOTEBOOKS/data_provenance.md
 CA1_Datasets
+mapreduce/mr_output/*
+mapreduce/mr_executions.txt
