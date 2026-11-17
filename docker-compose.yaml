@@ -11,7 +11,7 @@ services:
       - ./configs/hdfs-configs/hdfs-site.xml:/opt/hadoop/etc/hadoop/hdfs-site.xml:ro
       - ./configs/hdfs-configs/log4j.properties:/opt/hadoop/etc/hadoop/log4j.properties:ro
     ports:
-      - 9870:9870
+      - 19870:9870
     user: root
     environment:
       - HADOOP_HOME=/opt/hadoop
@@ -205,6 +205,7 @@ services:
       - ./NOTEBOOKS:/home/user/notebooks
       - ./EVIDENCE:/home/user/evidence
       - ./CA1_Datasets:/home/user/datasets
+      - ./mapreduce:/home/user/mapreduce
     environment:
       - HADOOP_HOME=/opt/hadoop
       - HADOOP_CONF_DIR=/opt/hadoop/etc/hadoop

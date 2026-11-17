@@ -87,9 +87,7 @@ for _, r in invalid_rain.iterrows():
 # Map to Appendix A canonical schema
 valid_rain = valid_rain.rename(
     columns={
-        'timestamp': 'observed_at',
-        'station_id': 'station_id',
-        'rainfall_mm': 'rainfall_mm',
+        'timestamp': 'observed_at'
     }
 )
 # Appendix A: Preserve source_updated_at and retrieved_at for provenance
